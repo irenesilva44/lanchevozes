@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lanches Vozes para Cristo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        :root {
+            --primary: #e11d48;
+            --secondary: #ffffff;
+            --dark: #1e293b;
+            --bg: #f8fafc;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body { 
+            background: #fff; 
+            background-image: radial-gradient(#e11d48 0.5px, transparent 0.5px);
+            background-size: 20px 20px; 
+            display: flex; justify-content: center; padding: 20px 15px; 
+        }
+
+        .app-container {
+            width: 100%; max-width: 450px;
+            background: var(--secondary);
+            border-radius: 35px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            overflow: hidden;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        header {
+            background: var(--primary);
+            padding: 40px 20px;
+            text-align: center;
+            color: white;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+        }
+
+        .lettering {
+            font-family: 'Dancing Script', cursive;
+            font-size: 42px;
+            margin-bottom: 5px;
+        }
+
+        header i { font-size: 45px; margin-bottom: 10px; color: #fff; }
+        header p { font-size: 14px; font-weight: 300; letter-spacing: 1px; opacity: 0.9; }
+
+        .main-content { padding: 25px; }
+
+        .input-group { margin-bottom: 25px; }
+        .input-group label { display: block; font-weight: 700; margin-bottom: 8px; color: var(--primary); font-size: 13px; text-transform: uppercase; }
+        .input-group input {
+            width: 100%; padding: 15px; border-radius: 15px; border: 2px solid #f1f5f9; 
+            font-size: 16px; background: #f8fafc;
+        }
+
+        .product-card {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 18px; border-radius: 20px; background: #fff;
+            border: 1px solid #f1f5f9; margin-bottom: 15px;
+        }
+
+        .prod-title h3 { font-size: 16px; color: var(--dark); font-weight: 800; }
+        .prod-title span { color: var(--primary); font-weight: 700; font-size: 15px; }
+
+        .counter { display: flex; align-items: center; gap: 15px; background: #f8fafc; padding: 5px 12px; border-radius: 50px; }
+        .btn-count { 
+            width: 32px; height: 32px; border: none; border-radius: 50%; 
+            background: var(--primary); color: white; cursor: pointer; font-size: 18px; 
+            display: flex; align-items: center; justify-content: center;
+        }
+        .count-val { font-weight: 800; min-width: 20px; text-align: center; }
+
+        .pix-box {
+            background: #fff5f5; border: 2px dashed var(--primary); padding: 20px;
+            border-radius: 20px; margin: 20px 0; display: none; text-align: center;
+        }
+
+        .total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-top: 20px; border-top: 2px solid #f1f5f9; }
+        .total-row strong { font-size: 28px; color: var(--dark); font-weight: 800; }
+
+        .btn-order {
+            width: 100%; background: var(--primary); color: white; border: none; padding: 20px;
+            border-radius: 20px; font-size: 17px; font-weight: 800; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 12px;
+        }
+
+        /* ESTILO DO RECIBO NA TELA */
+        #receipt-overlay {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+            z-index: 100; padding: 20px; align-items: center; justify-content: center;
+        }
+        .receipt-card {
+            background: white; padding: 30px; border-radius: 25px; width: 100%; max-width: 350px;
+            text-align: center; position: relative;
+        }
+        .receipt-card h2 { color: var(--primary); margin-bottom: 15px; }
+        .receipt-item { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <i class="ph-fill ph-microphone-stage"></i>
+        <div class="lettering">Vozes para Cristo</div>
+        <p>RESERVA DE LANCHES • JULHO</p>
+    </header>
+
+    <div class="main-content">
+        <div class="input-group">
+            <label>Seu Nome Completo</label>
+            <input type="text" id="name" placeholder="Quem vai receber o lanche?">
+        </div>
+
+        <div class="product-card">
+            <div class="prod-title"><h3>Combo Dog + Refri</h3><span>R$ 7,00</span></div>
+            <div class="counter">
+                <button class="btn-count" onclick="update('c', -1)">-</button>
+                <span class="count-val" id="qc">0</span>
+                <button class="btn-count" onclick="update('c', 1)">+</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="prod-title"><h3>Cachorro Quente</h3><span>R$ 5,00</span></div>
+            <div class="counter">
+                <button class="btn-count" onclick="update('d', -1)">-</button>
+                <span class="count-val" id="qd">0</span>
+                <button class="btn-count" onclick="update('d', 1)">+</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="prod-title"><h3>Refri (Pitchula)</h3><span>R$ 2,00</span></div>
+            <div class="counter">
+                <button class="btn-count" onclick="update('r', -1)">-</button>
+                <span class="count-val" id="qr">0</span>
+                <button class="btn-count" onclick="update('r', 1)">+</button>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Forma de Pagamento</label>
+            <select id="pay" onchange="checkPix()" style="width:100%; padding:15px; border-radius:15px; border:2px solid #f1f5f9; background:#f8fafc; font-weight:600;">
+                <option value="Na Entrega">Pagar na Cantina (Dinheiro)</option>
+                <option value="PIX">PIX (Pagar agora)</option>
+                <option value="Cartão">Cartão (Débito/Crédito)</option>
+            </select>
+        </div>
+
+        <div id="pix-area" class="pix-box">
+            <strong><i class="ph ph-qr-code"></i> DADOS PARA PIX</strong>
+            <p>CPF: 620.267.703-10</p>
+            <p>Nome: Adeliane Santos Costa</p>
+        </div>
+
+        <div class="total-row">
+            <span>Total do Pedido</span>
+            <strong id="total">R$ 0,00</strong>
+        </div>
+        <button class="btn-order" onclick="generateReceipt()">
+            <i class="ph-fill ph-whatsapp-logo"></i> FINALIZAR RESERVA
+        </button>
+    </div>
+</div>
+
+<div id="receipt-overlay">
+    <div class="receipt-card">
+        <div style="color: var(--primary); font-size: 40px;"><i class="ph-fill ph-check-circle"></i></div>
+        <h2>Pedido Pronto!</h2>
+        <p style="font-size: 12px; color: #64748b; margin-bottom: 20px;">Tire um print desta tela para garantia</p>
+        <div id="receipt-list" style="margin-bottom: 20px; text-align: left; border-top: 1px solid #eee; padding-top: 15px;"></div>
+        <button class="btn-order" onclick="sendToWhatsApp()">Enviar para WhatsApp</button>
+        <p onclick="document.getElementById('receipt-overlay').style.display='none'" style="margin-top: 15px; cursor: pointer; color: #64748b; font-size: 13px;">Voltar e Corrigir</p>
+    </div>
+</div>
+
+<script>
+    let counts = { c: 0, d: 0, r: 0 };
+    let total = 0;
+
+    function update(item, val) {
+        if (counts[item] + val >= 0) {
+            counts[item] += val;
+            total = (counts.c * 7) + (counts.d * 5) + (counts.r * 2);
+            document.getElementById(`q${item}`).innerText = counts[item];
+            document.getElementById('total').innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+        }
+    }
+
+    function checkPix() {
+        const p = document.getElementById('pay').value;
+        document.getElementById('pix-area').style.display = (p === 'PIX') ? 'block' : 'none';
+    }
+
+    function generateReceipt() {
+        const nome = document.getElementById('name').value;
+        if (!nome || total === 0) {
+            alert("⚠️ Preencha seu nome e escolha o lanche!");
+            return;
+        }
+
+        let listHtml = `<b>Cliente:</b> ${nome}<br><br>`;
+        if(counts.c > 0) listHtml += `<div class="receipt-item"><span>Combo Dog+Refri (${counts.c}x)</span> <span>R$ ${(counts.c*7).toFixed(2)}</span></div>`;
+        if(counts.d > 0) listHtml += `<div class="receipt-item"><span>Cachorro Quente (${counts.d}x)</span> <span>R$ ${(counts.d*5).toFixed(2)}</span></div>`;
+        if(counts.r > 0) listHtml += `<div class="receipt-item"><span>Refri Pitchula (${counts.r}x)</span> <span>R$ ${(counts.r*2).toFixed(2)}</span></div>`;
+        listHtml += `<br><div class="receipt-item"><strong>TOTAL</strong> <strong>R$ ${total.toFixed(2)}</strong></div>`;
+        listHtml += `<div class="receipt-item"><span>Pagamento:</span> <span>${document.getElementById('pay').value}</span></div>`;
+
+        document.getElementById('receipt-list').innerHTML = listHtml;
+        document.getElementById('receipt-overlay').style.display = 'flex';
+    }
+
+    function sendToWhatsApp() {
+        const nome = document.getElementById('name').value;
+        const pag = document.getElementById('pay').value;
+        const fone = "5598986067715";
+
+        let texto = `*✨ NOVO PEDIDO - VOZES PARA CRISTO ✨*%0A`;
+        texto += `━━━━━━━━━━━━━━━━━━━━%0A`;
+        texto += `👤 *CLIENTE:* ${nome.toUpperCase()}%0A`;
+        texto += `━━━━━━━━━━━━━━━━━━━━%0A`;
+        if (counts.c > 0) texto += `🌭🥤 *Combo Especial:* ${counts.c}%0A`;
+        if (counts.d > 0) texto += `🌭 *Cachorro Quente:* ${counts.d}%0A`;
+        if (counts.r > 0) texto += `🥤 *Refri Pitchula:* ${counts.r}%0A`;
+        texto += `━━━━━━━━━━━━━━━━━━━━%0A`;
+        texto += `💰 *VALOR TOTAL: R$ ${total.toFixed(2)}*%0A`;
+        texto += `💳 *PAGAMENTO:* ${pag}%0A`;
+        texto += `━━━━━━━━━━━━━━━━━━━━%0A`;
+        texto += `_Pedido gerado pelo App Vozes para Cristo_`;
+
+        window.open(`https://wa.me/${fone}?text=${texto}`);
+    }
+</script>
+
+</body>
+</html>
